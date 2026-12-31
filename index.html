@@ -60,8 +60,7 @@ header{
 .primary-btn{
   display:inline-block;background:var(--green);
   color:#03140f;padding:12px 21px;
-  border-radius:9px;font-weight:800;
-  border:0;
+  border-radius:9px;font-weight:800;border:0;
 }
 .primary-btn:hover{filter:brightness(1.08)}
 .secondary-btn{
@@ -73,8 +72,7 @@ header{
 /* Hero */
 .hero{
   padding:85px 0 65px;
-  background:
-  radial-gradient(ellipse at 50% 0%,#07513d55,transparent 65%);
+  background:radial-gradient(ellipse at 50% 0%,#07513d55,transparent 65%);
 }
 .hero-grid{
   display:grid;grid-template-columns:1.2fr .8fr;
@@ -104,7 +102,7 @@ header{
 .hero-art h3{font-size:22px;margin-top:12px}
 .hero-art p{font-size:13px;color:var(--muted)}
 
-/* Section */
+/* Sections */
 section{padding:55px 0}
 .section-head{
   display:flex;align-items:end;
@@ -115,7 +113,7 @@ section{padding:55px 0}
 .section-head p{color:var(--muted);font-size:14px}
 .section-tag{color:var(--green);font-size:12px;font-weight:bold}
 
-/* Stats */
+/* Dashboard */
 .stats{
   display:grid;grid-template-columns:repeat(3,1fr);
   gap:15px;margin-top:5px;
@@ -127,6 +125,14 @@ section{padding:55px 0}
 .stat-label{font-size:13px;color:var(--muted)}
 .stat-value{font-size:25px;font-weight:800;margin-top:5px}
 .stat-value small{font-size:12px;color:var(--muted);font-weight:normal}
+.player-info{
+  display:none;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  padding:14px 18px;border-radius:12px;
+  margin-bottom:18px;
+}
+.player-info strong{color:var(--green)}
 
 /* Games */
 .games{
@@ -134,13 +140,9 @@ section{padding:55px 0}
 }
 .game-card{
   background:var(--panel);border:1px solid var(--border);
-  border-radius:17px;padding:23px;
-  transition:.2s;
+  border-radius:17px;padding:23px;transition:.2s;
 }
-.game-card:hover{
-  transform:translateY(-4px);
-  border-color:#168a68;
-}
+.game-card:hover{transform:translateY(-4px);border-color:#168a68}
 .game-icon{font-size:42px;margin-bottom:13px}
 .game-card h3{font-size:19px}
 .game-card p{font-size:13px;color:var(--muted);margin:7px 0 18px}
@@ -182,6 +184,72 @@ footer{
 footer p{font-size:12px;color:var(--muted)}
 .footer-brand{font-weight:900;color:var(--green);letter-spacing:2px}
 
+/* Authentication Modal */
+.modal{
+  display:none;position:fixed;inset:0;z-index:100;
+  background:#000b;backdrop-filter:blur(7px);
+  align-items:center;justify-content:center;
+  padding:16px;overflow-y:auto;
+}
+.modal.active{display:flex}
+.auth-box{
+  background:var(--panel);border:1px solid #17634c;
+  border-radius:19px;padding:28px;
+  width:100%;max-width:420px;position:relative;
+  box-shadow:0 20px 80px #0008;
+}
+.auth-box h2{font-size:25px;margin-bottom:5px}
+.auth-subtitle{font-size:13px;color:var(--muted);margin-bottom:20px}
+.close-modal{
+  position:absolute;right:16px;top:12px;
+  background:none;border:0;color:var(--muted);
+  font-size:26px;
+}
+.auth-tabs{display:flex;gap:8px;margin-bottom:20px}
+.auth-tab{
+  flex:1;padding:10px;border-radius:8px;
+  border:1px solid var(--border);
+  background:transparent;color:var(--muted);
+}
+.auth-tab.active{
+  color:var(--green);border-color:var(--green);
+  background:#00d69a12;
+}
+.auth-field{margin-bottom:14px}
+.auth-field label{
+  display:block;font-size:12px;
+  color:var(--muted);margin-bottom:6px;
+}
+.auth-field input{
+  width:100%;padding:12px 13px;
+  background:var(--bg);border:1px solid var(--border);
+  color:var(--text);border-radius:9px;outline:none;
+}
+.auth-field input:focus{border-color:var(--green)}
+.auth-submit{
+  width:100%;padding:13px;border:0;
+  border-radius:9px;background:var(--green);
+  color:#03140f;font-weight:800;margin-top:5px;
+}
+.auth-submit:disabled{opacity:.6;cursor:wait}
+.auth-message{
+  display:none;font-size:13px;padding:11px;
+  margin-top:14px;border-radius:8px;
+  background:var(--panel2);overflow-wrap:anywhere;
+}
+.auth-message.show{display:block}
+.auth-message.error{color:#ff8585}
+.auth-message.success{color:var(--green)}
+.auth-switch{
+  text-align:center;font-size:12px;
+  color:var(--muted);margin-top:17px;
+}
+.auth-switch button,.forgot-btn{
+  background:none;border:0;color:var(--green);
+  font-weight:bold;
+}
+.forgot-row{text-align:right;margin-top:8px;font-size:12px}
+
 /* Light theme */
 body.light{
   --bg:#f2f7f5;
@@ -212,11 +280,11 @@ body.light .reward-box{color:#f4f8f7}
   .hero{padding:60px 0 40px}
   .hero-grid{grid-template-columns:1fr;gap:30px}
   .hero-art{min-height:220px}
-  .stats{grid-template-columns:1fr}
-  .games{grid-template-columns:1fr}
+  .stats,.games{grid-template-columns:1fr}
   .section-head{align-items:flex-start;flex-direction:column}
   section{padding:40px 0}
   .footer-content{flex-direction:column;text-align:center}
+  .auth-box{padding:24px 19px}
 }
 </style>
 </head>
@@ -236,7 +304,7 @@ body.light .reward-box{color:#f4f8f7}
 
     <div class="nav-actions">
       <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☀</button>
-      <button class="login-btn" onclick="showNotice()">Login / Sign Up</button>
+      <button class="login-btn" id="authNavBtn">Login / Sign Up</button>
       <button class="theme-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
     </div>
   </div>
@@ -274,13 +342,19 @@ body.light .reward-box{color:#f4f8f7}
           <h2>Player Dashboard</h2>
           <p>Your gaming journey starts here.</p>
         </div>
-        <button class="secondary-btn" onclick="showNotice()">Create Account</button>
+        <button class="secondary-btn" id="dashboardAuthBtn">Create Account</button>
+      </div>
+
+      <div class="player-info" id="playerInfo">
+        Welcome to KHELUN, <strong id="playerName">Player</strong>!
+        <div style="font-size:12px;color:var(--muted)" id="playerEmail"></div>
+        <button class="forgot-btn" id="logoutBtn" style="margin-top:8px">Logout</button>
       </div>
 
       <div class="stats">
         <div class="stat">
           <div class="stat-label">Total Points</div>
-          <div class="stat-value">— <small>Not active yet</small></div>
+          <div class="stat-value">— <small>Coming soon</small></div>
         </div>
         <div class="stat">
           <div class="stat-label">Games Played</div>
@@ -365,6 +439,50 @@ body.light .reward-box{color:#f4f8f7}
   </div>
 </footer>
 
+<!-- Authentication Modal -->
+<div class="modal" id="authModal">
+  <div class="auth-box">
+    <button class="close-modal" id="closeModal" aria-label="Close">&times;</button>
+    <h2 id="authTitle">Welcome Back</h2>
+    <p class="auth-subtitle" id="authSubtitle">Login to your KHELUN account.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab">Login</button>
+      <button class="auth-tab" id="signupTab">Create Account</button>
+    </div>
+
+    <form id="authForm">
+      <div class="auth-field" id="nameField" style="display:none">
+        <label for="displayName">Player Name</label>
+        <input id="displayName" type="text" placeholder="Enter your name" maxlength="40" autocomplete="name">
+      </div>
+
+      <div class="auth-field">
+        <label for="authEmail">Email Address</label>
+        <input id="authEmail" type="email" placeholder="Enter your email" required autocomplete="email">
+      </div>
+
+      <div class="auth-field">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" placeholder="Minimum 8 characters" minlength="8" required autocomplete="current-password">
+      </div>
+
+      <div class="forgot-row" id="forgotRow">
+        <button type="button" class="forgot-btn" id="forgotBtn">Forgot password?</button>
+      </div>
+
+      <button type="submit" class="auth-submit" id="authSubmit">Login</button>
+    </form>
+
+    <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+
+    <div class="auth-switch" id="authSwitch">
+      Don't have an account?
+      <button type="button" id="switchToSignup">Sign Up</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* Central brand configuration */
 const KHELUN_CONFIG = {
@@ -377,6 +495,7 @@ document.getElementById("brandLogo").textContent = KHELUN_CONFIG.name;
 document.getElementById("footerBrand").textContent = KHELUN_CONFIG.name;
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* Theme */
 const themeBtn = document.getElementById("themeBtn");
 themeBtn.addEventListener("click", () => {
   document.body.classList.toggle("light");
@@ -384,6 +503,7 @@ themeBtn.addEventListener("click", () => {
     document.body.classList.contains("light") ? "☾" : "☀";
 });
 
+/* Mobile menu */
 document.getElementById("menuBtn").addEventListener("click", () => {
   document.getElementById("navLinks").classList.toggle("open");
 });
@@ -395,8 +515,286 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 });
 
 function showNotice() {
-  alert("KHELUN account system is coming soon!");
+  alert("This feature is coming soon!");
 }
+
+/* ======================================
+   SUPABASE AUTHENTICATION
+====================================== */
+
+const SUPABASE_URL = "https://ifpkqtsxemqxzvfamulb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_guWjvRVIO7BqsCFhCegPBQ_FcGVMvE6";
+
+let supabaseClient;
+let authMode = "login";
+
+const modal = document.getElementById("authModal");
+const authForm = document.getElementById("authForm");
+const authTitle = document.getElementById("authTitle");
+const authSubtitle = document.getElementById("authSubtitle");
+const authSubmit = document.getElementById("authSubmit");
+const authMessage = document.getElementById("authMessage");
+const nameField = document.getElementById("nameField");
+const forgotRow = document.getElementById("forgotRow");
+
+function showMessage(message, type = "success") {
+  authMessage.textContent = message;
+  authMessage.className = "auth-message show " + type;
+}
+
+function clearMessage() {
+  authMessage.textContent = "";
+  authMessage.className = "auth-message";
+}
+
+function openAuthModal(mode = "login") {
+  modal.classList.add("active");
+  setAuthMode(mode);
+  clearMessage();
+}
+
+function closeAuthModal() {
+  modal.classList.remove("active");
+}
+
+document.getElementById("authNavBtn").addEventListener("click", () => {
+  openAuthModal("login");
+});
+
+document.getElementById("dashboardAuthBtn").addEventListener("click", () => {
+  if (authMode === "loggedIn") return;
+  openAuthModal("signup");
+});
+
+document.getElementById("closeModal").addEventListener("click", closeAuthModal);
+
+modal.addEventListener("click", (event) => {
+  if (event.target === modal) closeAuthModal();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeAuthModal();
+});
+
+function setAuthMode(mode) {
+  authMode = mode;
+  clearMessage();
+
+  document.getElementById("loginTab").classList.toggle("active", mode === "login");
+  document.getElementById("signupTab").classList.toggle("active", mode === "signup");
+
+  nameField.style.display = mode === "signup" ? "block" : "none";
+  document.getElementById("displayName").required = mode === "signup";
+
+  forgotRow.style.display = mode === "login" ? "block" : "none";
+
+  if (mode === "signup") {
+    authTitle.textContent = "Join KHELUN";
+    authSubtitle.textContent = "Create your player account.";
+    authSubmit.textContent = "Create Account";
+    document.getElementById("authPassword").autocomplete = "new-password";
+    document.getElementById("authSwitch").innerHTML =
+      'Already have an account? <button type="button" id="switchToLogin">Login</button>';
+    document.getElementById("switchToLogin").addEventListener("click", () => setAuthMode("login"));
+  } else {
+    authTitle.textContent = "Welcome Back";
+    authSubtitle.textContent = "Login to your KHELUN account.";
+    authSubmit.textContent = "Login";
+    document.getElementById("authPassword").autocomplete = "current-password";
+    document.getElementById("authSwitch").innerHTML =
+      'Don\'t have an account? <button type="button" id="switchToSignup">Sign Up</button>';
+    document.getElementById("switchToSignup").addEventListener("click", () => setAuthMode("signup"));
+  }
+}
+
+document.getElementById("loginTab").addEventListener("click", () => setAuthMode("login"));
+document.getElementById("signupTab").addEventListener("click", () => setAuthMode("signup"));
+
+/* Load Supabase library and initialize */
+async function initializeKhelun() {
+  try {
+    const { createClient } = await import(
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+    );
+
+    supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const { data: { session }, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    updatePlayerUI(session);
+
+    supabaseClient.auth.onAuthStateChange((_event, newSession) => {
+      updatePlayerUI(newSession);
+    });
+
+  } catch (error) {
+    console.error("KHELUN initialization error:", error);
+    document.getElementById("authNavBtn").textContent = "Login / Sign Up";
+    showNotice();
+  }
+}
+
+/* Update player information */
+async function updatePlayerUI(session) {
+  const playerInfo = document.getElementById("playerInfo");
+  const dashboardBtn = document.getElementById("dashboardAuthBtn");
+  const navBtn = document.getElementById("authNavBtn");
+
+  if (!session || !session.user) {
+    playerInfo.style.display = "none";
+    dashboardBtn.textContent = "Create Account";
+    navBtn.textContent = "Login / Sign Up";
+    return;
+  }
+
+  const user = session.user;
+  let playerName =
+    user.user_metadata?.display_name ||
+    user.email?.split("@")[0] ||
+    "Player";
+
+  try {
+    const { data: profile } = await supabaseClient
+      .from("profiles")
+      .select("display_name")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (profile?.display_name) {
+      playerName = profile.display_name;
+    }
+  } catch (error) {
+    console.warn("Could not load player profile:", error);
+  }
+
+  document.getElementById("playerName").textContent = playerName;
+  document.getElementById("playerEmail").textContent = user.email || "";
+
+  playerInfo.style.display = "block";
+  dashboardBtn.textContent = "Account Active";
+  navBtn.textContent = "My Account";
+}
+
+/* Registration and Login */
+authForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearMessage();
+
+  if (!supabaseClient) {
+    showMessage("Connection is not ready. Please refresh and try again.", "error");
+    return;
+  }
+
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const displayName = document.getElementById("displayName").value.trim();
+
+  authSubmit.disabled = true;
+  authSubmit.textContent = "Please wait...";
+
+  try {
+    if (authMode === "signup") {
+      if (!displayName) {
+        throw new Error("Please enter your player name.");
+      }
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            display_name: displayName
+          },
+          emailRedirectTo: "https://khelun.pages.dev/"
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        showMessage("Account created successfully! Welcome to KHELUN.");
+        authForm.reset();
+        setTimeout(closeAuthModal, 1800);
+      } else {
+        showMessage(
+          "Registration successful! Please check your email and click the verification link before logging in."
+        );
+        authForm.reset();
+      }
+
+    } else {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        showMessage("Login successful! Welcome back.");
+        authForm.reset();
+        setTimeout(closeAuthModal, 1000);
+      }
+    }
+
+  } catch (error) {
+    showMessage(error.message || "Something went wrong. Please try again.", "error");
+  } finally {
+    authSubmit.disabled = false;
+    authSubmit.textContent = authMode === "signup" ? "Create Account" : "Login";
+  }
+});
+
+/* Forgot Password */
+document.getElementById("forgotBtn").addEventListener("click", async () => {
+  clearMessage();
+
+  if (!supabaseClient) {
+    showMessage("Connection is not ready. Please refresh.", "error");
+    return;
+  }
+
+  const email = document.getElementById("authEmail").value.trim();
+
+  if (!email) {
+    showMessage("Please enter your email address first.", "error");
+    return;
+  }
+
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: "https://khelun.pages.dev/"
+    });
+
+    if (error) throw error;
+
+    showMessage("Password reset instructions have been sent to your email.");
+
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+});
+
+/* Logout */
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  if (!supabaseClient) return;
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  closeAuthModal();
+  alert("You have been logged out successfully.");
+});
+
+/* Start */
+initializeKhelun();
 </script>
 
 </body>
