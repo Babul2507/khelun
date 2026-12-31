@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHELUN Admin Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d12;color:#eaf3f1;font-family:Arial,sans-serif}
+header{padding:20px;background:#111a22;border-bottom:1px solid #263640;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#00d69a}
+.logo span{color:white;font-size:12px}
+button{background:#00d69a;color:#07130f;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+main{max-width:1050px;margin:25px auto;padding:0 15px}
+h1{font-size:25px}
+.muted{color:#91a4a6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:22px 0}
+.card{background:#111a22;border:1px solid #263640;border-radius:13px;padding:20px}
+.number{font-size:30px;color:#00d69a;font-weight:bold;margin-top:10px}
+.toolbar{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+input{flex:1;min-width:200px;background:#111a22;color:white;border:1px solid #34454e;border-radius:8px;padding:13px}
+.tablebox{overflow-x:auto;background:#111a22;border:1px solid #263640;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #263640;font-size:14px}
+th{color:#00d69a}
+.status{padding:15px;background:#111a22;border-radius:10px;margin:15px 0;color:#b8c8c8}
+.error{color:#ff8585}
+footer{text-align:center;color:#71858a;padding:30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">KHELUN <span>ADMIN PANEL</span></div>
+  <button id="logoutBtn">Logout</button>
+</header>
+
+<main>
+  <h1>Admin Dashboard</h1>
+  <p class="muted">Manage your KHELUN players.</p>
+
+  <div id="status" class="status">Checking admin access...</div>
+
+  <section id="dashboard" hidden>
+    <div class="stats">
+      <div class="card">
+        <div class="muted">Total Registered Users</div>
+        <div class="number" id="totalUsers">0</div>
+      </div>
+      <div class="card">
+        <div class="muted">Your Admin Role</div>
+        <div class="number" style="font-size:20px">PRIMARY ADMIN</div>
+      </div>
+    </div>
+
+    <h2>Player Management</h2>
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search by name or email...">
+      <button id="refreshBtn">Refresh</button>
+    </div>
+
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Player Name</th>
+            <th>Email</th>
+            <th>Registration Date</th>
+          </tr>
+        </thead>
+        <tbody id="userTable"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>KHELUN — Play, Enjoy & Earn.</footer>
+
+<script>
+const SUPABASE_URL = "https://ifpkqtsxemqxzvfamulb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_guWjvRVIO7BqsCFhCegPBQ_FcGVMvE6";
+
+const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const statusBox = document.getElementById("status");
+const dashboard = document.getElementById("dashboard");
+const userTable = document.getElementById("userTable");
+const searchInput = document.getElementById("searchInput");
+
+let allUsers = [];
+
+function showStatus(message, error = false) {
+  statusBox.textContent = message;
+  statusBox.className = error ? "status error" : "status";
+}
+
+function renderUsers() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  const filtered = allUsers.filter(user =>
+    (user.display_name || "").toLowerCase().includes(query) ||
+    (user.email || "").toLowerCase().includes(query)
+  );
+
+  userTable.replaceChildren();
+
+  if (!filtered.length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 4;
+    td.textContent = "No users found.";
+    tr.appendChild(td);
+    userTable.appendChild(tr);
+    return;
+  }
+
+  filtered.forEach((user, index) => {
+    const tr = document.createElement("tr");
+    const values = [
+      index + 1,
+      user.display_name || "Unnamed",
+      user.email || "Email unavailable",
+      user.created_at
+        ? new Date(user.created_at).toLocaleDateString()
+        : "Not available"
+    ];
+
+    values.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    userTable.appendChild(tr);
+  });
+}
+
+async function loadUsers() {
+  showStatus("Loading player list...");
+
+  const { data, error } = await client
+    .from("profiles")
+    .select("id, display_name, email, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    showStatus("Could not load users: " + error.message, true);
+    return;
+  }
+
+  allUsers = data || [];
+  document.getElementById("totalUsers").textContent = allUsers.length;
+  renderUsers();
+  statusBox.hidden = true;
+}
+
+async function initializeAdmin() {
+  const { data: sessionData, error: sessionError } =
+    await client.auth.getSession();
+
+  if (sessionError) {
+    showStatus("Authentication error: " + sessionError.message, true);
+    return;
+  }
+
+  const session = sessionData.session;
+
+  if (!session) {
+    showStatus("Please login to KHELUN first. Then open /admin again.", true);
+    return;
+  }
+
+  const { data: isAdmin, error: roleError } =
+    await client.rpc("is_primary_admin");
+
+  if (roleError) {
+    showStatus("Admin verification failed: " + roleError.message, true);
+    return;
+  }
+
+  if (isAdmin !== true) {
+    showStatus("Access denied. Primary Admin only.", true);
+    return;
+  }
+
+  dashboard.hidden = false;
+  await loadUsers();
+}
+
+searchInput.addEventListener("input", renderUsers);
+
+document.getElementById("refreshBtn").addEventListener("click", loadUsers);
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await client.auth.signOut();
+  window.location.href = "/";
+});
+
+initializeAdmin();
+</script>
+</body>
+</html>
